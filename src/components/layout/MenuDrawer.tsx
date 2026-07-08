@@ -7,6 +7,7 @@ const MENU_ITEMS = [
   { id: 'engineering-core', label: 'core_engine.sh' },
   { id: 'smart-canteen', label: 'smart_canteen.bin' },
   { id: 'employee-reward', label: 'employee_rewards.app' },
+  { id: 'devloop', label: 'devloop.app' },
   { id: 'event-management', label: 'flashback.log' },
   { id: 'connected-ecosystem', label: 'ecosystem.dll' },
   { id: 'command-center', label: 'command_center.bat' },

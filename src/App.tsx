@@ -10,6 +10,7 @@ import IdentitySection from './sections/02_Identity';
 import EngineeringCoreSection from './sections/03_EngineeringCore';
 import SmartCanteenSection from './sections/04_SmartCanteen';
 import EmployeeRewardSection from './sections/05_EmployeeReward';
+import DevLoopSection from './sections/10_DevLoop';
 import EventManagementSection from './sections/06_EventManagement';
 import ConnectedEcosystemSection from './sections/07_ConnectedEcosystem';
 import CommandCenterSection from './sections/08_CommandCenter';
@@ -47,6 +48,7 @@ function App() {
           <div id="engineering-core" className="w-full min-h-screen snap-start snap-always shrink-0 flex flex-col"><EngineeringCoreSection /></div>
           <div id="smart-canteen" className="w-full min-h-screen snap-start snap-always shrink-0 flex flex-col"><SmartCanteenSection /></div>
           <div id="employee-reward" className="w-full min-h-screen snap-start snap-always shrink-0 flex flex-col"><EmployeeRewardSection /></div>
+          <div id="devloop" className="w-full min-h-screen snap-start snap-always shrink-0 flex flex-col"><DevLoopSection /></div>
           <div id="event-management" className="w-full min-h-screen snap-start snap-always shrink-0 flex flex-col"><EventManagementSection /></div>
           <div id="connected-ecosystem" className="w-full min-h-screen snap-start snap-always shrink-0 flex flex-col"><ConnectedEcosystemSection /></div>
           <div id="command-center" className="w-full min-h-[100dvh] snap-start snap-always shrink-0 flex flex-col"><CommandCenterSection /></div>

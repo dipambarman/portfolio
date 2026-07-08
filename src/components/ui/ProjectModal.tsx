@@ -21,6 +21,15 @@ import { SystemWorkflow as RewardLifecycle } from '../../sections/05_EmployeeRew
 import { ArchitectureDecisions as RewardDecisions } from '../../sections/05_EmployeeReward/ArchitectureDecisions';
 import { CaseStudyFooter as RewardFooter } from '../../sections/05_EmployeeReward/CaseStudyFooter';
 
+// Case Study Components for DevLoop
+import { CaseStudyHeader as DevLoopHeader } from '../../sections/10_DevLoop/CaseStudyHeader';
+import { SystemMap2D as DevLoopSystemMap } from '../../sections/10_DevLoop/SystemMap2D';
+import { StackStructure as DevLoopStack } from '../../sections/10_DevLoop/StackStructure';
+import { FeatureWorkflow as DevLoopWorkflow } from '../../sections/10_DevLoop/FeatureWorkflow';
+import { SystemWorkflow as DevLoopLifecycle } from '../../sections/10_DevLoop/SystemWorkflow';
+import { ArchitectureDecisions as DevLoopDecisions } from '../../sections/10_DevLoop/ArchitectureDecisions';
+import { CaseStudyFooter as DevLoopFooter } from '../../sections/10_DevLoop/CaseStudyFooter';
+
 import { X } from 'lucide-react';
 
 export function ProjectModal() {
@@ -86,6 +95,18 @@ export function ProjectModal() {
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><RewardLifecycle /></motion.div>
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><RewardDecisions /></motion.div>
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><RewardFooter /></motion.div>
+              </>
+            )}
+
+            {activeProject === 'devloop' && (
+              <>
+                <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}><DevLoopHeader /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopSystemMap /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopStack /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopWorkflow /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopLifecycle /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopDecisions /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopFooter /></motion.div>
               </>
             )}
           </div>

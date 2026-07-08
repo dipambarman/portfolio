@@ -13,12 +13,11 @@ export function CaseStudyFooter() {
       </div>
 
       <div className="flex gap-4">
-        {/* Next project isn't built yet, so it can just close the modal or do nothing */}
         <button 
-          onClick={() => setActiveProject(null)}
+          onClick={() => setActiveProject('devloop')}
           className="px-8 py-4 bg-energy-violet text-surface-void font-bold type-system rounded hover:bg-energy-violet/90 transition-colors glow-2"
         >
-          FINISH TOUR
+          NEXT PROJECT →
         </button>
         <button 
           onClick={() => setActiveProject(null)}

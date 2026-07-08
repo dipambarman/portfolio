@@ -8,6 +8,7 @@ const SECTION_LABELS: Record<string, string> = {
   'engineering-core': '// the core',
   'smart-canteen': '// smart canteen',
   'employee-reward': '// rewards',
+  'devloop': '// devloop',
   'event-management': '// flashback',
   'connected-ecosystem': '// ecosystem',
   'command-center': '// command',

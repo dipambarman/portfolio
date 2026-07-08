@@ -18,6 +18,12 @@ const PROJECTS = [
     desc: 'Enterprise engagement platform',
   },
   {
+    name: 'DevLoop',
+    color: 'emerald',
+    tags: ['Laravel 12', 'PHP 8.3', 'Blade', 'Tailwind', 'MySQL'],
+    desc: 'Developer collaboration platform',
+  },
+  {
     name: 'Flashback',
     color: 'rose',
     tags: ['React', 'Express', 'MongoDB', 'Cloudinary', 'JWT'],
