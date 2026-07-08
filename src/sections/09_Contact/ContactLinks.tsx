@@ -22,7 +22,7 @@ export function ContactLinks() {
     {
       name: 'Resume',
       value: 'View Document',
-      href: '/Dipam_Barman_Resume (1).pdf',
+      href: '/Dipam_Barman_Resume.pdf',
       icon: FileText,
       color: 'hover:text-energy-violet hover:border-energy-violet',
       bgHover: 'group-hover:bg-energy-violet/10'
