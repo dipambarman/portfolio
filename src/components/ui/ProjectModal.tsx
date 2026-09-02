@@ -30,6 +30,15 @@ import { SystemWorkflow as DevLoopLifecycle } from '../../sections/10_DevLoop/Sy
 import { ArchitectureDecisions as DevLoopDecisions } from '../../sections/10_DevLoop/ArchitectureDecisions';
 import { CaseStudyFooter as DevLoopFooter } from '../../sections/10_DevLoop/CaseStudyFooter';
 
+// Case Study Components for EventPulse
+import { CaseStudyHeader as EventPulseHeader } from '../../sections/11_EventPulse/CaseStudyHeader';
+import { SystemMap2D as EventPulseSystemMap } from '../../sections/11_EventPulse/SystemMap2D';
+import { StackStructure as EventPulseStack } from '../../sections/11_EventPulse/StackStructure';
+import { FeatureWorkflow as EventPulseWorkflow } from '../../sections/11_EventPulse/FeatureWorkflow';
+import { SystemWorkflow as EventPulseLifecycle } from '../../sections/11_EventPulse/SystemWorkflow';
+import { ArchitectureDecisions as EventPulseDecisions } from '../../sections/11_EventPulse/ArchitectureDecisions';
+import { CaseStudyFooter as EventPulseFooter } from '../../sections/11_EventPulse/CaseStudyFooter';
+
 import { X } from 'lucide-react';
 
 export function ProjectModal() {
@@ -51,25 +60,24 @@ export function ProjectModal() {
     <AnimatePresence>
       {activeProject && (
         <motion.div 
-          className="fixed inset-0 z-[100] flex justify-center overflow-y-auto overflow-x-hidden bg-surface-void/80 backdrop-blur-3xl"
+          className="fixed inset-0 z-[100] flex justify-center overflow-y-auto overflow-x-hidden bg-surface-void/90 backdrop-blur-2xl"
           initial={{ opacity: 0, y: '100%' }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: '100%' }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
         >
-          {/* Ambient Lighting Overlay */}
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_0%,_rgba(0,229,255,0.05)_0%,_transparent_70%)]" />
+          {/* Subtle top glow */}
+          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_0%,_rgba(196,181,253,0.04)_0%,_transparent_50%)]" />
           
-          {/* Close Button - Sticky */}
+          {/* Close Button */}
           <motion.button 
-            className="fixed top-8 right-8 z-[110] w-12 h-12 rounded-full glass-focused border-energy-rose text-text-primary flex items-center justify-center reality-bend-extreme group hover:glow-4 transition-all duration-300"
+            className="fixed top-6 right-6 z-[110] w-10 h-10 rounded-full border border-surface-border bg-surface-base/80 backdrop-blur-md text-text-secondary flex items-center justify-center hover:border-accent/40 hover:text-accent transition-all duration-200"
             onClick={() => setActiveProject(null)}
-            initial={{ scale: 0, rotate: -90 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ delay: 0.5, type: 'spring' }}
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.3, type: 'spring' }}
           >
-            <div className="absolute inset-0 rounded-full border border-energy-rose/50 animate-ping opacity-0 group-hover:opacity-100 transition-opacity" />
-            <X size={24} className="group-hover:text-energy-rose transition-colors" />
+            <X size={18} />
           </motion.button>
 
           <div className="relative w-full max-w-5xl px-6 md:px-12 py-24 pb-32 flex flex-col z-10">
@@ -107,6 +115,18 @@ export function ProjectModal() {
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopLifecycle /></motion.div>
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopDecisions /></motion.div>
                 <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><DevLoopFooter /></motion.div>
+              </>
+            )}
+
+            {activeProject === 'event-management' && (
+              <>
+                <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}><EventPulseHeader /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><EventPulseSystemMap /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><EventPulseStack /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><EventPulseWorkflow /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><EventPulseLifecycle /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><EventPulseDecisions /></motion.div>
+                <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}><EventPulseFooter /></motion.div>
               </>
             )}
           </div>

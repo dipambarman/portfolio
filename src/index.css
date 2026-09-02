@@ -1,31 +1,37 @@
 /* ── Font Imports ── */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  /* Color System: Surface (The Void) */
-  --color-surface-void: #030308;
-  --color-surface-base: #0b0b10;
-  --color-surface-elevated: #111118;
-  --color-surface-overlay: #18181f;
-  --color-surface-hover: #202028;
-  --color-surface-active: #28282f;
-  
+  /* Color System: Surface */
+  --color-surface-void: #0a0a0f;
+  --color-surface-base: #12121a;
+  --color-surface-elevated: #1a1a24;
+  --color-surface-overlay: #22222e;
+  --color-surface-hover: #2a2a38;
+  --color-surface-active: #323244;
+  --color-surface-border: #2a2a3a;
+
   /* Color System: Content */
-  --color-text-primary: #f0f0f8;
-  --color-text-secondary: #a0a0b8;
-  --color-text-tertiary: #6a6a82;
+  --color-text-primary: #ededf0;
+  --color-text-secondary: #8888a0;
+  --color-text-tertiary: #555570;
   --color-text-ghost: #3a3a50;
-  --color-text-inverse: #030308;
+  --color-text-inverse: #0a0a0f;
+
+  /* Color System: Accents (just two — that's all you need) */
+  --color-accent: #c4b5fd;
+  --color-accent-dim: #a78bfa;
+  --color-accent-bright: #ddd6fe;
+  --color-accent-alt: #67e8f9;
+  --color-accent-alt-dim: #22d3ee;
   
-  /* Color System: Energy (Accents) */
-  --color-energy-cyan: #00e5ff;
-  --color-energy-violet: #7c3aed;
-  --color-energy-emerald: #00e676;
-  --color-energy-rose: #e8366d;
-  --color-energy-amber: #ff9d00;
-  
+  /* Functional colors */
+  --color-success: #6ee7b7;
+  --color-warning: #fcd34d;
+  --color-error: #fca5a5;
+
   /* Typography */
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -39,26 +45,6 @@
     --font-body: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-    /* Colors - Apocalyptic Theme */
-    --surface-void: #0a0101;
-    --surface-base: #140505;
-    --surface-elevated: #1e0a0a;
-    --surface-overlay: #280f0f;
-    --surface-hover: #321414;
-    --surface-active: #3c1919;
-
-    --text-primary: #fff0f0;
-    --text-secondary: #ffb4a2;
-    --text-tertiary: #e5989b;
-    --text-ghost: #b5838d;
-    --text-inverse: #0a0101;
-
-    --energy-cyan: #ff4500; /* Re-mapped cyan to fiery orange-red for compatibility */
-    --energy-violet: #ff0000; /* Re-mapped violet to pure red */
-    --energy-emerald: #ff6b35; /* Orange */
-    --energy-rose: #d62828; /* Deep red */
-    --energy-amber: #f77f00; /* Amber */
-
     /* Typographic Scale */
     --type-hero:    clamp(2.75rem, 6vw + 1rem, 5.5rem);
     --type-display: clamp(2rem, 3.5vw + 1rem, 3.5rem);
@@ -68,12 +54,8 @@
     --type-small:   clamp(0.8125rem, 0.8vw + 0.4rem, 0.875rem);
     --type-micro:   clamp(0.6875rem, 0.7vw + 0.3rem, 0.75rem);
 
-    /* Gradients */
-    --gradient-synapse: linear-gradient(135deg, var(--energy-cyan), var(--energy-violet));
-    --gradient-border: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(124, 58, 237, 0.2));
-    
-    background-color: var(--surface-void);
-    color: var(--text-primary);
+    background-color: #0a0a0f;
+    color: #ededf0;
     font-family: var(--font-body);
   }
 
@@ -86,11 +68,28 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    cursor: none; 
+    /* Default cursor — no games */
   }
 
-  a, button, input, select, textarea {
-    cursor: none;
+  /* Selection color */
+  ::selection {
+    background: rgba(196, 181, 253, 0.3);
+    color: #ededf0;
+  }
+
+  /* Smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a3a;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a50;
   }
 }
 
@@ -100,23 +99,23 @@
     font-family: var(--font-display);
     font-size: var(--type-hero);
     font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
   }
 
   .type-display {
     font-family: var(--font-display);
     font-size: var(--type-display);
     font-weight: 600;
-    line-height: 1.0;
-    letter-spacing: -0.03em;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
   }
 
   .type-title {
     font-family: var(--font-display);
     font-size: var(--type-title);
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.15;
     letter-spacing: -0.02em;
   }
 
@@ -124,7 +123,7 @@
     font-family: var(--font-body);
     font-size: var(--type-heading);
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.3;
     letter-spacing: -0.015em;
   }
 
@@ -132,7 +131,7 @@
     font-family: var(--font-body);
     font-size: var(--type-body);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.7;
     letter-spacing: -0.01em;
   }
 
@@ -141,122 +140,109 @@
     font-size: var(--type-micro);
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0.02em;
-    text-transform: lowercase;
-    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
   }
 
-  /* ── Gradients & Lighting ── */
+  /* ── Gradient Text ── */
   .text-gradient {
-    background: var(--gradient-synapse);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  .ambient-top-wash {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 60vh;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse 80% 50% at 50% -10%,
-      rgba(255, 69, 0, 0.08),
-      rgba(255, 0, 0, 0.04) 50%,
-      transparent 100%
-    );
-    z-index: 0;
+  .text-gradient-subtle {
+    background: linear-gradient(135deg, var(--color-accent-bright), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  /* ── Glassmorphism Tiers ── */
-  .glass-ambient {
-    background: rgba(11, 11, 16, 0.40);
-    backdrop-filter: blur(12px) saturate(1.2);
-    -webkit-backdrop-filter: blur(12px) saturate(1.2);
-    border: 1px solid rgba(240, 240, 248, 0.06);
-    border-radius: 12px;
-  }
-
-  .glass-structural {
-    background: rgba(11, 11, 16, 0.65);
-    backdrop-filter: blur(24px) saturate(1.3);
-    -webkit-backdrop-filter: blur(24px) saturate(1.3);
-    border: 1px solid rgba(240, 240, 248, 0.08);
-    border-radius: 12px;
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 rgba(240, 240, 248, 0.04);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .glass-structural:hover,
-  .glass-structural.reality-bend:hover {
-    border-color: rgba(0, 229, 255, 0.15);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.4),
-      0 0 20px rgba(0, 229, 255, 0.06),
-      inset 0 1px 0 rgba(240, 240, 248, 0.06);
-  }
-
-  .glass-focused {
-    background: rgba(11, 11, 16, 0.85);
-    backdrop-filter: blur(40px) saturate(1.5);
-    -webkit-backdrop-filter: blur(40px) saturate(1.5);
-    border: 1px solid rgba(0, 229, 255, 0.12);
+  /* ── Glassmorphism (toned down) ── */
+  .glass {
+    background: rgba(18, 18, 26, 0.60);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border: 1px solid rgba(42, 42, 58, 0.6);
     border-radius: 16px;
-    box-shadow:
-      0 16px 48px rgba(0, 0, 0, 0.5),
-      0 0 0 1px rgba(0, 229, 255, 0.06),
-      inset 0 1px 0 rgba(240, 240, 248, 0.06);
   }
 
-  /* ── Grid System ── */
+  .glass-subtle {
+    background: rgba(18, 18, 26, 0.40);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(42, 42, 58, 0.4);
+    border-radius: 12px;
+  }
+
+  /* ── Grid Container ── */
   .grid-container {
     width: 100%;
-    max-width: calc(1320px + clamp(20px, 4vw, 80px) * 2);
+    max-width: 1200px;
     margin-inline: auto;
     padding-inline: clamp(20px, 4vw, 80px);
   }
 
-  /* ── Reality Bending Effects ── */
-  .reality-bend {
-    transform-style: preserve-3d;
-    perspective: 1000px;
+  /* ── Subtle grain texture overlay ── */
+  .grain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   }
 
-  .reality-bend-content {
-    transform: translateZ(20px); /* Pushes content out slightly */
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  
-  .reality-bend:hover .reality-bend-content {
-    transform: translateZ(40px) scale(1.02);
+  /* ── Ambient glow (subtle, not sci-fi) ── */
+  .ambient-glow {
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 60%;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(196, 181, 253, 0.04) 0%,
+      rgba(103, 232, 249, 0.02) 40%,
+      transparent 70%
+    );
+    z-index: 0;
   }
 
-  /* Extreme reality bending for specific elements */
-  .reality-bend-extreme {
-    transform-style: preserve-3d;
-    perspective: 1000px;
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* ── Section spacing ── */
+  .section-padding {
+    padding-top: clamp(80px, 12vh, 160px);
+    padding-bottom: clamp(80px, 12vh, 160px);
   }
-  .reality-bend-extreme:hover {
-    transform: rotateX(5deg) rotateY(-5deg) scale(1.02);
+
+  /* ── Hover card lift effect ── */
+  .card-hover {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
   }
-  
-  /* ── Glow Utility System ── */
-  .glow-1 { box-shadow: 0 0 8px rgba(0, 229, 255, 0.08); }
-  .glow-2 { box-shadow: 0 0 16px 2px rgba(0, 229, 255, 0.12); }
-  .glow-3 { box-shadow: 0 0 24px 4px rgba(0, 229, 255, 0.18); }
-  
-  .hover\:glow-3:hover {
-    box-shadow: 0 0 24px 4px rgba(0, 229, 255, 0.18);
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
   }
-  
-  .text-glow {
-    text-shadow:
-      0 0 10px rgba(0, 229, 255, 0.3),
-      0 0 30px rgba(0, 229, 255, 0.15),
-      0 0 60px rgba(0, 229, 255, 0.05);
+
+  /* ── Divider ── */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(42, 42, 58, 0.6) 20%,
+      rgba(42, 42, 58, 0.6) 80%,
+      transparent
+    );
   }
 }
