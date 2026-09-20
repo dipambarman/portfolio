@@ -54,7 +54,7 @@ export function MenuDrawer() {
               className="mt-8 flex items-center gap-4"
             >
               <a
-                href="/Dipam_Barman_Resume.pdf"
+                href="/Dipam_Barman_Resume_main.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-xl border border-surface-border text-text-secondary font-mono text-sm tracking-wider hover:border-accent/40 hover:text-accent transition-all duration-200"

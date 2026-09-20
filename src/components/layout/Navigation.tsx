@@ -105,7 +105,7 @@ export function Navigation() {
 
         {/* Resume CTA (desktop only) */}
         <a
-          href="/Dipam_Barman_Resume.pdf"
+          href="/Dipam_Barman_Resume_main.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg border border-surface-border text-text-secondary text-xs font-mono tracking-wider hover:border-accent/40 hover:text-accent transition-all duration-200"
